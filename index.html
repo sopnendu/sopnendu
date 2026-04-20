@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo">HM</span>
+      <h1>Home Manager</h1>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="dashboard" role="tab">Dashboard</button>
+      <button class="tab" data-tab="chores" role="tab">Chores</button>
+      <button class="tab" data-tab="shopping" role="tab">Shopping</button>
+      <button class="tab" data-tab="bills" role="tab">Bills</button>
+      <button class="tab" data-tab="inventory" role="tab">Inventory</button>
+      <button class="tab" data-tab="maintenance" role="tab">Maintenance</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="dashboard" class="panel active">
+      <h2>Dashboard</h2>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Open chores</div>
+          <div class="stat-value" id="stat-chores">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Shopping items</div>
+          <div class="stat-value" id="stat-shopping">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Bills due soon</div>
+          <div class="stat-value" id="stat-bills">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Low inventory</div>
+          <div class="stat-value" id="stat-inventory">0</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <h3>Upcoming</h3>
+          <ul id="upcoming-list" class="compact-list"></ul>
+        </div>
+        <div class="card">
+          <h3>Quick Add</h3>
+          <div class="quick-add">
+            <button data-quick="chore">+ Chore</button>
+            <button data-quick="shopping">+ Shopping</button>
+            <button data-quick="bill">+ Bill</button>
+          </div>
+          <p class="hint">Everything is stored locally in your browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="chores" class="panel">
+      <h2>Chores</h2>
+      <form id="chore-form" class="form-row">
+        <input type="text" id="chore-title" placeholder="Task (e.g. Vacuum living room)" required />
+        <input type="text" id="chore-assignee" placeholder="Who?" />
+        <input type="date" id="chore-due" />
+        <select id="chore-priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button type="submit">Add</button>
+      </form>
+      <div class="filter-bar">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="open">Open</button>
+        <button class="filter" data-filter="done">Done</button>
+      </div>
+      <ul id="chore-list" class="item-list"></ul>
+    </section>
+
+    <section id="shopping" class="panel">
+      <h2>Shopping List</h2>
+      <form id="shopping-form" class="form-row">
+        <input type="text" id="shopping-item" placeholder="Item" required />
+        <input type="number" id="shopping-qty" placeholder="Qty" min="1" value="1" />
+        <select id="shopping-category">
+          <option value="groceries">Groceries</option>
+          <option value="household">Household</option>
+          <option value="personal">Personal</option>
+          <option value="other">Other</option>
+        </select>
+        <button type="submit">Add</button>
+      </form>
+      <div class="toolbar">
+        <button id="clear-purchased" class="ghost">Clear purchased</button>
+      </div>
+      <ul id="shopping-list" class="item-list"></ul>
+    </section>
+
+    <section id="bills" class="panel">
+      <h2>Bills</h2>
+      <form id="bill-form" class="form-row">
+        <input type="text" id="bill-name" placeholder="Bill name" required />
+        <input type="number" id="bill-amount" placeholder="Amount" min="0" step="0.01" required />
+        <input type="date" id="bill-due" required />
+        <select id="bill-recurrence">
+          <option value="once">One-time</option>
+          <option value="monthly" selected>Monthly</option>
+          <option value="quarterly">Quarterly</option>
+          <option value="yearly">Yearly</option>
+        </select>
+        <button type="submit">Add</button>
+      </form>
+      <ul id="bill-list" class="item-list"></ul>
+    </section>
+
+    <section id="inventory" class="panel">
+      <h2>Inventory</h2>
+      <form id="inventory-form" class="form-row">
+        <input type="text" id="inv-name" placeholder="Item (e.g. Laundry detergent)" required />
+        <input type="number" id="inv-qty" placeholder="Qty" min="0" value="1" />
+        <input type="number" id="inv-threshold" placeholder="Low at" min="0" value="1" />
+        <input type="text" id="inv-location" placeholder="Location" />
+        <button type="submit">Add</button>
+      </form>
+      <ul id="inventory-list" class="item-list"></ul>
+    </section>
+
+    <section id="maintenance" class="panel">
+      <h2>Maintenance</h2>
+      <form id="maintenance-form" class="form-row">
+        <input type="text" id="maint-task" placeholder="Task (e.g. Change HVAC filter)" required />
+        <input type="date" id="maint-last" />
+        <input type="number" id="maint-interval" placeholder="Every N days" min="1" value="90" required />
+        <button type="submit">Add</button>
+      </form>
+      <ul id="maintenance-list" class="item-list"></ul>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <button id="export-data" class="ghost">Export</button>
+    <button id="import-data" class="ghost">Import</button>
+    <input type="file" id="import-file" accept="application/json" hidden />
+    <button id="reset-data" class="danger">Reset all</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
